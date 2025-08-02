@@ -1,0 +1,123 @@
+﻿@model PRELIM_A2_BSIT31A1_IAN_CORPUZ.Models.Library
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e0f7fa, #80deea);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        padding: 20px;
+    }
+
+    h2 {
+        color: #00796b;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    a {
+        color: #00796b;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        a:hover {
+            text-decoration: underline;
+            color: #004d40;
+        }
+
+    .links {
+        margin-bottom: 20px;
+    }
+
+        .links a {
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+    .container {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .box {
+        background: #ffffffcc;
+        box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+        border-radius: 8px;
+        padding: 20px;
+        flex: 1 1 400px;
+        min-width: 300px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th, td {
+        padding: 12px 10px;
+        border: 1px solid #b2dfdb;
+        text-align: left;
+    }
+
+    th {
+        background-color: #00796b;
+        color: white;
+        font-weight: bold;
+    }
+
+    ul {
+        padding-left: 20px;
+        list-style-type: square;
+        color: #004d40;
+    }
+
+    strong {
+        color: #00796b;
+    }
+</style>
+
+<h2>📚 Library</h2>
+
+<div class="links">
+    <a href="/Library/CreateBook">➕ Add New Book</a> |
+    <a href="/Library/CreateUser">👤 Add New User</a>
+</div>
+
+<div class="container">
+    <div class="box">
+        <h3>Books</h3>
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Date Last Returned</th>
+                <th>Available</th>
+            </tr>
+            @foreach (var book in Model.Books)
+            {
+                <tr>
+                    <td><a href="/Library/Details/@book.Id">@book.Title</a></td>
+                    <td>@book.Author.Name</td>
+                    <td>@book.DateLastReturned?.ToShortDateString()</td>
+                    <td>@(book.IsAvailable ? "Yes" : "No")</td>
+                </tr>
+            }
+        </table>
+    </div>
+
+    <div class="box">
+        <h3>Users</h3>
+        @foreach (var user in Model.Users)
+        {
+            <p><strong>@user.Name</strong> borrowed:</p>
+            <ul>
+                @foreach (var book in user.BorrowedBooks)
+                {
+                    <li>@book.Title by @book.Author.Name</li>
+                }
+            </ul>
+        }
+    </div>
+</div>
